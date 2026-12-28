@@ -371,6 +371,33 @@ function Stack({ t, items }: { t: Copy; items: string[] }) {
   );
 }
 
+function Metrics({
+  metrics,
+  className = "",
+}: {
+  metrics: ReadonlyArray<ReadonlyArray<string>>;
+  className?: string;
+}) {
+  return (
+    <dl className={`grid gap-3 border-y border-rule/55 py-3 ${className}`}>
+      {metrics.map(([value, label]) => (
+        <div key={value} className="flex flex-col-reverse">
+          <dt className="font-ui text-base">{label}</dt>
+          <dd className="font-display text-3xl text-primary">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function ChallengeNote({ t, text }: { t: Copy; text: string }) {
+  return (
+    <p className="mt-2 text-base/relaxed">
+      <strong>{t.trino.challenge}</strong> — {text}
+    </p>
+  );
+}
+
 function ExtraPlate({ t, index }: { t: Copy; index: number }) {
   const [headline, description, challenge, metrics] = t.extraProjects[index - 1];
   return (
@@ -399,9 +426,7 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
           {index === 1 && (
             <>
               <p className="mt-2 text-base/relaxed">{description}</p>
-              <p className="mt-2 text-base/relaxed">
-                <strong>{t.trino.challenge}</strong> — {challenge}
-              </p>
+              <ChallengeNote t={t} text={challenge} />
             </>
           )}
         </div>
@@ -418,21 +443,10 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
           {index === 2 && (
             <>
               <p className="text-base/relaxed">{description}</p>
-              <p className="mt-2 text-base/relaxed">
-                <strong>{t.trino.challenge}</strong> — {challenge}
-              </p>
+              <ChallengeNote t={t} text={challenge} />
             </>
           )}
-          <dl
-            className={`grid gap-3 border-y border-rule/55 py-3 ${index === 1 ? "sm:grid-cols-2" : "mt-3"}`}
-          >
-            {metrics.map(([value, label]) => (
-              <div key={value} className="flex flex-col-reverse">
-                <dt className="font-ui text-base">{label}</dt>
-                <dd className="font-display text-3xl text-primary">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <Metrics metrics={metrics} className={index === 1 ? "sm:grid-cols-2" : "mt-3"} />
         </div>
       </div>
       <Stack t={t} items={projectTools[index - 1]} />
@@ -444,7 +458,7 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-describedby={i === 0 ? `${projectIds[index]}-notice` : undefined}
-            className={`${button} ${i === 0 ? "bg-primary text-on-primary hover:bg-accent" : "border border-primary text-primary hover:bg-canvas"}`}
+            className={actionButton(i === 0)}
           >
             {i === 0 ? t.visitSite : t.trino.code}
             <Icon name="external" className="size-4" />
@@ -461,7 +475,11 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
   );
 }
 
-const wrap = (index: number) => ((index % 3) + 3) % 3;
+const wrap = (index: number) =>
+  ((index % projectIds.length) + projectIds.length) % projectIds.length;
+
+const actionButton = (primary = false) =>
+  `${button} ${primary ? "bg-primary text-on-primary hover:bg-accent" : "border border-primary text-primary hover:bg-canvas"}`;
 
 function ExpeditionCarousel({
   t,
@@ -524,7 +542,9 @@ function ExpeditionCarousel({
                 aria-atomic="true"
                 className="min-w-0 bg-paper px-1 text-center"
               >
-                <p className="font-ui text-sm font-bold text-accent">0{active + 1} / 03</p>
+                <p className="font-ui text-sm font-bold text-accent">
+                  0{active + 1} / 0{projectIds.length}
+                </p>
                 <p className="font-display text-xl leading-tight text-primary sm:text-2xl">
                   {name}
                 </p>
@@ -594,20 +614,14 @@ function ExpeditionCarousel({
                       {t.trino.headline}
                     </p>
                     <p className="mt-2 text-base/relaxed">{t.trino.description}</p>
-                    <p className="mt-2 text-base/relaxed">
-                      <strong>{t.trino.challenge}</strong> — {t.trino.challengeText}
-                    </p>
+                    <ChallengeNote t={t} text={t.trino.challengeText} />
                   </div>
                   <ProjectImage t={t} />
                 </div>
-                <dl className="mt-4 grid gap-y-3 border-y border-rule/55 py-3 sm:grid-cols-3 sm:divide-x sm:divide-rule/55">
-                  {t.trino.metrics.map(([value, label]) => (
-                    <div key={value} className="flex flex-col-reverse sm:px-5 sm:first:pl-0">
-                      <dt className="font-ui text-base">{label}</dt>
-                      <dd className="font-display text-3xl leading-tight text-primary">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <Metrics
+                  metrics={t.trino.metrics}
+                  className="mt-4 gap-y-3 sm:grid-cols-3 sm:divide-x sm:divide-rule/55"
+                />
                 <Stack t={t} items={tools} />
                 <div className="mt-4 flex flex-wrap gap-2">
                   {links.map((href, index) => (
@@ -616,7 +630,7 @@ function ExpeditionCarousel({
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${button} ${index === 0 ? "bg-primary text-on-primary hover:bg-accent" : "border border-primary text-primary hover:bg-canvas"}`}
+                      className={actionButton(index === 0)}
                     >
                       <span>{[t.visitSite, t.trino.code, t.trino.download][index]}</span>
                       <Icon name={index === 2 ? "download" : "external"} className="size-4" />
@@ -646,7 +660,10 @@ export default function App() {
   const [language, setLanguage] = useState<Language>(() =>
     initialPreference("language") === "en" ? "en" : "es",
   );
-  const [dark, setDark] = useState(() => initialPreference("theme") === "dark");
+  const [dark, setDark] = useState(() => {
+    const stored = initialPreference("theme");
+    return stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  });
   const hashProject = () => projectIds.indexOf(location.hash.slice(1));
   const [turn, setTurn] = useState(() => Math.max(0, hashProject()));
   const t = content[language];
@@ -713,7 +730,7 @@ export default function App() {
               href="#sobre-mi"
               className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-8"
             >
-              {t.sections[0]}
+              {t.sections.about}
             </a>
             <a
               href="#expediciones"
@@ -725,13 +742,13 @@ export default function App() {
               href="#habilidades"
               className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-8"
             >
-              {t.sections[2]}
+              {t.sections.skills}
             </a>
             <a
               href="#contacto"
               className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-8"
             >
-              {t.sections[4]}
+              {t.sections.contact}
             </a>
           </nav>
           <div className="order-2 flex items-center gap-1 text-primary md:order-3">

@@ -78,7 +78,13 @@ export const content = {
     route: "Ruta de proyectos",
     north: "N",
     west: "O",
-    sections: ["Sobre mí", "Otras travesías", "Habilidades", "Bitácora", "Contacto"],
+    sections: {
+      about: "Sobre mí",
+      journeys: "Otras travesías",
+      skills: "Habilidades",
+      log: "Bitácora",
+      contact: "Contacto",
+    },
     about: [
       "Soy un explorador de lo nuevo. Cuando aparece una tecnología, quiero entender cómo funciona por dentro y ponerla a prueba en un problema real.",
       "Con esa curiosidad recorro la etapa final de Ingeniería de Sistemas en la Pontificia Universidad Javeriana. Mi norte está en la inteligencia artificial, desarrollando modelos de aprendizaje automático y aprendizaje profundo, y cuidando todo lo que los vuelve confiables. Eso incluye integrar y depurar datos de distintas fuentes, construir pipelines reproducibles, entrenar con transfer learning, calibrar y evaluar con métricas rigurosas, y llevar el modelo hasta el producto que la persona usa.",
@@ -307,7 +313,13 @@ export const content = {
     route: "Project route",
     north: "N",
     west: "W",
-    sections: ["About me", "Other journeys", "Skills", "Logbook", "Contact"],
+    sections: {
+      about: "About me",
+      journeys: "Other journeys",
+      skills: "Skills",
+      log: "Logbook",
+      contact: "Contact",
+    },
     about: [
       "I explore what’s new. When a technology appears, I want to understand how it works and put it to the test on a real problem.",
       "That curiosity guides me through the final stretch of Systems Engineering at Pontificia Universidad Javeriana. My focus is artificial intelligence, developing machine learning and deep learning models and making them dependable. That includes integrating and cleaning data from multiple sources, building reproducible pipelines, training with transfer learning, calibrating and evaluating with rigorous metrics, and bringing the model into the product people use.",

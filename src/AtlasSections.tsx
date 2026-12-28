@@ -28,7 +28,7 @@ function LegendMark({ index }: { index: number }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d={symbols[index]} />
+        <path d={symbols[index % symbols.length]} />
       </svg>
     </span>
   );
@@ -53,7 +53,7 @@ export function About({ t }: { t: Copy }) {
       aria-labelledby="about-title"
       className="scroll-mt-6 border-b border-rule/55 py-10 sm:py-14"
     >
-      <SectionHeading id="about-title">{t.sections[0]}</SectionHeading>
+      <SectionHeading id="about-title">{t.sections.about}</SectionHeading>
       <p className="mb-6 max-w-4xl border-l-2 border-rule pl-4 font-display text-2xl/relaxed text-primary sm:pl-6 sm:text-3xl/relaxed">
         {t.about[0]}
       </p>
@@ -72,7 +72,7 @@ export function AtlasEnd({ t }: { t: Copy }) {
   return (
     <>
       <section id="otras-travesias" aria-labelledby="journeys-title" className="mb-14 scroll-mt-6">
-        <SectionHeading id="journeys-title">{t.sections[1]}</SectionHeading>
+        <SectionHeading id="journeys-title">{t.sections.journeys}</SectionHeading>
         <p className="mb-5 text-lg">{t.journeysIntro}</p>
         <div className="grid items-start gap-x-8 border border-rule/55 bg-paper px-4 py-2 sm:px-7 lg:grid-cols-2">
           {[t.journeys.slice(0, 8), t.journeys.slice(8)].map((column, group) => (
@@ -106,7 +106,7 @@ export function AtlasEnd({ t }: { t: Copy }) {
         </div>
       </section>
       <section id="habilidades" aria-labelledby="skills-title" className="mb-14 scroll-mt-6">
-        <SectionHeading id="skills-title">{t.sections[2]}</SectionHeading>
+        <SectionHeading id="skills-title">{t.sections.skills}</SectionHeading>
         <div className="grid border border-rule/55 bg-paper md:grid-cols-2 md:divide-x md:divide-rule/55">
           <div className="p-5 sm:p-8">
             <h3 className="font-display text-3xl text-primary">{t.toolbox}</h3>
@@ -140,7 +140,7 @@ export function AtlasEnd({ t }: { t: Copy }) {
         </div>
       </section>
       <section id="bitacora" aria-labelledby="log-title" className="mb-14 scroll-mt-6">
-        <SectionHeading id="log-title">{t.sections[3]}</SectionHeading>
+        <SectionHeading id="log-title">{t.sections.log}</SectionHeading>
         <dl className="ml-2 border-l border-rule/65 pl-6">
           {t.log.map(([name, text]) => (
             <div
