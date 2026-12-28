@@ -1,12 +1,19 @@
 # Thomas Arévalo · Atlas personal
 
 [![site workflow](https://github.com/PainterB33/Portfolio/actions/workflows/site.yml/badge.svg)](https://github.com/PainterB33/Portfolio/actions/workflows/site.yml)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-live-222?logo=githubpages&logoColor=white)
 
 I built this portfolio as a single-page static site: bilingual (ES/EN), light and dark themes, no backend and no router. It presents my work and links out to the repositories and deployments where the heavier projects live.
 
 Live at https://painterb33.github.io/Portfolio/
 
 ![Portfolio screenshot](docs/screenshot.png)
+
+[English](README.md) | [Español](README.es.md)
 
 ## Stack
 
@@ -21,23 +28,23 @@ npm run dev        # http://localhost:5173/Portfolio/
 
 The scripts I wired together for daily work:
 
-| Command | What it does |
-| --- | --- |
-| `npm run validate` | typecheck + tests + build + link check; the same gate CI runs |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run test` | Vitest unit tests |
-| `npm run check:links` | verifies anchors, public assets and external URLs |
-| `npm run build` | production build into `dist/` |
-| `npm run preview` | serves `dist/` locally |
-| `node scripts/fetch-fonts.mjs` | re-downloads the self-hosted font files |
-| `node scripts/generate-og.mjs` | regenerates `public/og.png` with headless Chrome/Edge |
+| Command                        | What it does                                                  |
+| ------------------------------ | ------------------------------------------------------------- |
+| `npm run validate`             | typecheck + tests + build + link check; the same gate CI runs |
+| `npm run typecheck`            | `tsc --noEmit`                                                |
+| `npm run test`                 | Vitest unit tests                                             |
+| `npm run check:links`          | verifies anchors, public assets and external URLs             |
+| `npm run build`                | production build into `dist/`                                 |
+| `npm run preview`              | serves `dist/` locally                                        |
+| `node scripts/fetch-fonts.mjs` | re-downloads the self-hosted font files                       |
+| `node scripts/generate-og.mjs` | regenerates `public/og.png` with headless Chrome/Edge         |
 
 A Husky pre-commit hook runs the typecheck and the tests on every commit, so broken content never reaches the history.
 
 ## Structure
 
 ```
-index.html               document shell (title, viewport)
+index.html               document shell (title, viewport, theme bootstrap)
 public/                  static assets copied verbatim
   owl.svg                the owl illustration (favicon and portraits)
   favicon.png            raster favicon
@@ -66,23 +73,24 @@ All visible text lives in `src/content.ts`. I kept it in one file on purpose so 
 
 - `content.es` and `content.en` hold every string. Both objects must expose the same keys; `tests/content.test.ts` enforces that, so a translation can never be silently missing.
 - `links`, `tools`, `projectIds`, `projectImages`, `projectTools`, `projectLinks` and `contacts` feed the projects section.
+- `sections` is a named object (`about`, `journeys`, `skills`, `log`, `contact`) so headings never depend on array positions.
 - `cvUrl` is `null`, which keeps the "Download CV / Próximamente" button disabled. I set it to `asset('cv.pdf')` once `public/cv.pdf` exists.
 - The thesis entry is the `Tesis`/`Thesis` item inside `log`.
 - The owl artwork is `public/owl.svg`, referenced by `src/Owl.tsx` and the favicon.
 
-The document title, meta description and `lang` attribute follow the selected language automatically.
+The document title, meta description and `lang` attribute follow the selected language automatically. The theme follows `prefers-color-scheme` on first visit and is applied before first paint, so there is no flash of the wrong theme.
 
 ## Project images
 
 Each project plate expects a WebP screenshot in `public/projects/`:
 
-| File | Project |
-| --- | --- |
-| `trino.webp` | Trino |
-| `pujalive.webp` | PujaLive |
+| File                      | Project            |
+| ------------------------- | ------------------ |
+| `trino.webp`              | Trino              |
+| `pujalive.webp`           | PujaLive           |
 | `troncal-pathfinder.webp` | Troncal Pathfinder |
 
-Until a file exists, the plate renders a placeholder through the image `onError` fallback, so the layout never breaks. I convert captures to WebP to keep the payload small.
+The frame adapts to each image's natural aspect ratio, so screenshots are never cropped and no empty space is left. Until a file exists, the plate renders a placeholder through the image `onError` fallback. I convert captures to WebP to keep the payload small.
 
 ## Credits
 
