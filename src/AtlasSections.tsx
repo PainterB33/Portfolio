@@ -57,7 +57,7 @@ export function About({ t }: { t: Copy }) {
       <p className="mb-6 max-w-4xl border-l-2 border-rule pl-4 font-display text-2xl/relaxed text-primary sm:pl-6 sm:text-3xl/relaxed">
         {t.about[0]}
       </p>
-      <div className="columns-1 gap-10 text-lg/relaxed md:columns-2">
+      <div className="columns-1 gap-10 text-lg/relaxed [column-fill:balance] md:columns-2">
         {t.about.slice(1).map((text) => (
           <p key={text} className="mb-4 break-inside-avoid">
             {text}

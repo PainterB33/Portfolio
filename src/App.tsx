@@ -210,7 +210,12 @@ function ExpeditionMap({ t, selected }: { t: Copy; selected: number }) {
     >
       <div className={frame}>
         <div className="flex items-center justify-between gap-2 border-b border-rule/55 px-3 py-2.5 sm:px-4">
-          <figcaption className="font-display text-xl text-primary sm:text-2xl">{t.map}</figcaption>
+          <figcaption className="font-display text-xl text-primary sm:text-2xl">
+            {t.map}{" "}
+            <span className="ml-1 font-ui text-sm font-normal text-ink sm:text-base">
+              ({t.personalProjects})
+            </span>
+          </figcaption>
           <span className="font-ui text-sm text-ink">01 — 03</span>
         </div>
         <div className="relative isolate overflow-hidden bg-canvas md:aspect-[640/410]">
@@ -355,7 +360,7 @@ function Stack({ t, items }: { t: Copy; items: string[] }) {
         >
           <path d="M3 8h18v12H3zM8 8V4h8v4M3 12h18m-11-1v3h4v-3" />
         </svg>
-        {t.trino.stack}:
+        {t.trino.stack}
       </strong>
       {items.map((tool) => (
         <span key={tool} className="border border-rule/55 px-2 py-0.5 font-ui text-sm">
@@ -384,9 +389,6 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
           </div>
         )}
         <div>
-          <p className="mb-3 inline-flex border-b border-rule/60 pb-1 font-ui text-sm font-bold text-accent">
-            {t.folio} {index === 1 ? "II" : "III"}
-          </p>
           <h3
             id={`${projectIds[index]}-title`}
             className="font-display text-4xl leading-none text-primary sm:text-5xl"
@@ -398,7 +400,7 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
             <>
               <p className="mt-2 text-base/relaxed">{description}</p>
               <p className="mt-2 text-base/relaxed">
-                <strong>{t.trino.challenge}:</strong> {challenge}
+                <strong>{t.trino.challenge}</strong> — {challenge}
               </p>
             </>
           )}
@@ -417,7 +419,7 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
             <>
               <p className="text-base/relaxed">{description}</p>
               <p className="mt-2 text-base/relaxed">
-                <strong>{t.trino.challenge}:</strong> {challenge}
+                <strong>{t.trino.challenge}</strong> — {challenge}
               </p>
             </>
           )}
@@ -582,13 +584,6 @@ function ExpeditionCarousel({
               <div className={`${frame} p-4 sm:p-5`}>
                 <div className="grid gap-5 md:grid-cols-[1.05fr_1fr] md:items-start lg:gap-8">
                   <div>
-                    <p className="mb-3 inline-flex items-center gap-2 border-b border-rule/60 pb-1 font-ui text-sm font-bold text-accent">
-                      {t.folio} I{" "}
-                      <span aria-hidden="true" className="text-primary">
-                        ·
-                      </span>{" "}
-                      {t.first}
-                    </p>
                     <h3
                       id="trino-title"
                       className="font-display text-4xl leading-none text-primary sm:text-5xl"
@@ -600,7 +595,7 @@ function ExpeditionCarousel({
                     </p>
                     <p className="mt-2 text-base/relaxed">{t.trino.description}</p>
                     <p className="mt-2 text-base/relaxed">
-                      <strong>{t.trino.challenge}:</strong> {t.trino.challengeText}
+                      <strong>{t.trino.challenge}</strong> — {t.trino.challengeText}
                     </p>
                   </div>
                   <ProjectImage t={t} />

@@ -74,17 +74,16 @@ export const content = {
     cv: "Descargar CV",
     soon: "Próximamente",
     map: "Carta de expediciones",
+    personalProjects: "Proyectos personales",
     route: "Ruta de proyectos",
     north: "N",
     west: "O",
-    folio: "Lámina",
-    first: "Primera expedición",
     sections: ["Sobre mí", "Otras travesías", "Habilidades", "Bitácora", "Contacto"],
     about: [
-      "Soy un explorador de lo nuevo: cuando aparece una tecnología, quiero entender cómo funciona por dentro y ponerla a prueba en un problema real.",
-      "Con esa curiosidad recorro la etapa final de Ingeniería de Sistemas en la Pontificia Universidad Javeriana. Mi norte está en la inteligencia artificial: desarrollar modelos de aprendizaje automático y aprendizaje profundo, y cuidar todo lo que los vuelve confiables. Eso incluye integrar y depurar datos de distintas fuentes, construir pipelines reproducibles, entrenar con transfer learning, calibrar y evaluar con métricas rigurosas, y llevar el modelo hasta el producto que la persona usa.",
-      "Ese enfoque lo sostengo con un perfil full stack para ecosistemas web y móviles. Más allá de programar, me atrae la arquitectura de software: decidir cómo se organiza un sistema, cómo crece, cómo responde ante los fallos y qué se sacrifica en cada decisión. Disfruto especialmente los retos de concurrencia, optimización y diseño de algoritmos, donde la primera solución rara vez es la mejor.",
-      "También sé construir con otros. He dirigido grupos de trabajo y gestionado proyectos académicos, y puedo aportar en la mayoría de las etapas de un producto: levantamiento de requisitos, diseño, desarrollo, aseguramiento de calidad y despliegue.",
+      "Soy un explorador de lo nuevo. Cuando aparece una tecnología, quiero entender cómo funciona por dentro y ponerla a prueba en un problema real.",
+      "Con esa curiosidad recorro la etapa final de Ingeniería de Sistemas en la Pontificia Universidad Javeriana. Mi norte está en la inteligencia artificial, desarrollando modelos de aprendizaje automático y aprendizaje profundo, y cuidando todo lo que los vuelve confiables. Eso incluye integrar y depurar datos de distintas fuentes, construir pipelines reproducibles, entrenar con transfer learning, calibrar y evaluar con métricas rigurosas, y llevar el modelo hasta el producto que la persona usa.",
+      "Ese enfoque lo sostengo con un perfil full stack para ecosistemas web y móviles. Más allá de programar, me atrae la arquitectura de software, donde decido cómo se organiza un sistema, cómo crece, cómo responde ante los fallos y qué se sacrifica en cada decisión. Disfruto especialmente los retos de concurrencia, optimización y diseño de algoritmos, donde la primera solución rara vez es la mejor.",
+      "También sé construir con otros. He dirigido grupos de trabajo y gestionado proyectos académicos, y puedo aportar en la mayoría de las etapas de un producto, desde el levantamiento de requisitos hasta el despliegue, pasando por diseño, desarrollo y aseguramiento de calidad.",
       "Cuando cierro el editor, dibujo, leo y sigo explorando herramientas tecnológicas. Los videojuegos son mi otro territorio favorito, y es una industria en la que me entusiasma participar.",
     ],
     extraProjects: [
@@ -110,10 +109,10 @@ export const content = {
       ],
     ] as const,
     visitSite: "Visitar sitio desplegado",
-    demoNotice: "Alojado en un plan gratuito: la primera carga puede tardar cerca de un minuto.",
+    demoNotice: "Alojado en un plan gratuito, la primera carga puede tardar cerca de un minuto.",
     testMode: "modo prueba",
     journeysIntro:
-      "Más proyectos que me han llevado de las redes y el hardware a la inteligencia artificial.",
+      "Más proyectos universitarios que me han llevado de las redes y el hardware a la inteligencia artificial.",
     journeys: [
       [
         "SERVI-RED",
@@ -122,13 +121,13 @@ export const content = {
       ],
       [
         "Biblioteca distribuida",
-        "Sistema tolerante a fallos para préstamos y devoluciones: balanceo de carga, actores, dos bases de datos y un servidor de respaldo que toma el control si el principal cae.",
+        "Sistema tolerante a fallos para préstamos y devoluciones, con balanceo de carga, actores, dos bases de datos y un servidor de respaldo que toma el control si el principal cae.",
         "Python",
       ],
       [
         "Guardián de museo",
         "Sistema de alarma conectado que comunica sensores por mensajería ligera y registra los eventos.",
-        "IoT, MQTT, Java",
+        "IoT, MQTT, Java, Protoboard, NodeMCU ESP8266 V2, Cables Jumper, Sensor HC-SR501, Sensor HC-SR04, Buzzer",
       ],
       [
         "Red corporativa simulada",
@@ -138,7 +137,7 @@ export const content = {
       [
         "WayMark",
         "App de turismo que integra rutas, geolocalización, cámara, almacenamiento y sensores del dispositivo.",
-        "Móvil, Firebase",
+        "Kotlin, Firebase",
       ],
       [
         "Red social de barberías",
@@ -148,11 +147,12 @@ export const content = {
       [
         "Gestor de procesos",
         "Plataforma web para gestionar procesos de negocio, inspirada en las suites BPM.",
-        "Angular, Spring Boot",
+        "Angular, Spring Boot, PostgreSQL, Kubernetes, Despliegue, GitHub Actions, SonarQube, JMeter, JUnit, Selenium",
       ],
       [
         "Citas psicológicas",
         "Aplicación para que estudiantes de varias universidades agenden y gestionen su atención psicológica.",
+        "Firebase, React",
       ],
       [
         "Juego de detección temprana",
@@ -170,9 +170,9 @@ export const content = {
         "Python, React, TypeScript",
       ],
       [
-        "Laboratorio de inteligencia artificial",
+        "Laboratorios de inteligencia artificial",
         "Resolución de laberintos, razonamiento con lógica proposicional, predicción de ingresos con un perceptrón multicapa y n-reinas con metaheurísticas.",
-        "Python",
+        "Python, Google Colab, PyTorch y otras herramientas de IA",
       ],
       [
         "Modelado de procesos",
@@ -303,17 +303,16 @@ export const content = {
     cv: "Download CV",
     soon: "Coming soon",
     map: "Expedition chart",
+    personalProjects: "Personal projects",
     route: "Project route",
     north: "N",
     west: "W",
-    folio: "Plate",
-    first: "First expedition",
     sections: ["About me", "Other journeys", "Skills", "Logbook", "Contact"],
     about: [
-      "I explore what’s new: when a technology appears, I want to understand how it works and put it to the test on a real problem.",
-      "That curiosity guides me through the final stretch of Systems Engineering at Pontificia Universidad Javeriana. My focus is artificial intelligence: developing machine learning and deep learning models and making them dependable. That includes integrating and cleaning data from multiple sources, building reproducible pipelines, training with transfer learning, calibrating and evaluating with rigorous metrics, and bringing the model into the product people use.",
-      "I pair that focus with full-stack work across web and mobile. Beyond programming, I’m drawn to software architecture: deciding how a system is organized, how it scales and responds to failure, and what trade-offs each decision entails. I particularly enjoy concurrency, optimization, and algorithm design, where the first solution is rarely the best.",
-      "I also know how to build with others. I’ve led teams and managed academic projects, and I can contribute across most product stages: requirements gathering, design, development, quality assurance, and deployment.",
+      "I explore what’s new. When a technology appears, I want to understand how it works and put it to the test on a real problem.",
+      "That curiosity guides me through the final stretch of Systems Engineering at Pontificia Universidad Javeriana. My focus is artificial intelligence, developing machine learning and deep learning models and making them dependable. That includes integrating and cleaning data from multiple sources, building reproducible pipelines, training with transfer learning, calibrating and evaluating with rigorous metrics, and bringing the model into the product people use.",
+      "I pair that focus with full-stack work across web and mobile. Beyond programming, I’m drawn to software architecture, where I decide how a system is organized, how it scales and responds to failure, and what trade-offs each decision entails. I particularly enjoy concurrency, optimization, and algorithm design, where the first solution is rarely the best.",
+      "I also know how to build with others. I’ve led teams and managed academic projects, and I can contribute across most product stages, from requirements gathering and design through development, quality assurance, and deployment.",
       "When I close my editor, I draw, read, and keep exploring technology. Video games are my other favorite territory, and I’d be excited to work in that industry.",
     ],
     extraProjects: [
@@ -334,10 +333,10 @@ export const content = {
       ],
     ] as const,
     visitSite: "Visit deployed site",
-    demoNotice: "Hosted on a free plan: the first load may take about a minute.",
+    demoNotice: "Hosted on a free plan, the first load may take about a minute.",
     testMode: "test mode",
     journeysIntro:
-      "More projects that have taken me from networking and hardware to artificial intelligence.",
+      "More university projects that have taken me from networking and hardware to artificial intelligence.",
     journeys: [
       [
         "SERVI-RED",
@@ -352,7 +351,7 @@ export const content = {
       [
         "Museum guard",
         "A connected alarm system that communicates with sensors through lightweight messaging and logs events.",
-        "IoT, MQTT, Java",
+        "IoT, MQTT, Java, Protoboard, NodeMCU ESP8266 V2, Jumper Wires, HC-SR501 Sensor, HC-SR04 Sensor, Buzzer",
       ],
       [
         "Simulated corporate network",
@@ -362,7 +361,7 @@ export const content = {
       [
         "WayMark",
         "A tourism app combining routes, geolocation, camera, storage, and device sensors.",
-        "Mobile, Firebase",
+        "Kotlin, Firebase",
       ],
       [
         "Barbershop social network",
@@ -372,11 +371,12 @@ export const content = {
       [
         "Process manager",
         "A web platform for managing business processes, inspired by BPM suites.",
-        "Angular, Spring Boot",
+        "Angular, Spring Boot, PostgreSQL, Kubernetes, Deployment, GitHub Actions, SonarQube, JMeter, JUnit, Selenium",
       ],
       [
         "Counseling appointments",
         "An app for students from multiple universities to schedule and manage counseling appointments.",
+        "Firebase, React",
       ],
       [
         "Early detection game",
@@ -394,9 +394,9 @@ export const content = {
         "Python, React, TypeScript",
       ],
       [
-        "Artificial intelligence lab",
+        "AI labs",
         "Maze solving, propositional reasoning, income prediction with a multilayer perceptron, and n-queens with metaheuristics.",
-        "Python",
+        "Python, Google Colab, PyTorch, and other AI tools",
       ],
       [
         "Process modeling",
