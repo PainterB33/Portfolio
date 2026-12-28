@@ -307,16 +307,16 @@ function ProjectImage({ t, index = 0 }: { t: Copy; index?: number }) {
   const [failed, setFailed] = useState(false);
   return (
     <figure className={`${frame} bg-canvas p-2`}>
-      <div className="relative grid aspect-video place-items-center overflow-hidden border border-rule/50 md:max-h-60">
+      <div className="relative overflow-hidden border border-rule/50">
         {src && !failed ? (
           <img
             src={src}
             alt={`${name} — ${index === 0 ? t.trino.headline : t.extraProjects[index - 1][0]}`}
-            className="absolute inset-0 size-full object-cover"
+            className="block h-auto w-full"
             onError={() => setFailed(true)}
           />
         ) : (
-          <>
+          <div className="relative grid aspect-video place-items-center">
             <svg
               viewBox="0 0 400 300"
               preserveAspectRatio="none"
@@ -334,7 +334,7 @@ function ProjectImage({ t, index = 0 }: { t: Copy; index?: number }) {
               <span className="font-display text-3xl text-primary">{name}</span>
               <span className="font-ui text-sm">{t.trino.image}</span>
             </div>
-          </>
+          </div>
         )}
       </div>
     </figure>
