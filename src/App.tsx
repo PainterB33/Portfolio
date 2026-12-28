@@ -312,7 +312,7 @@ function ProjectImage({ t, index = 0 }: { t: Copy; index?: number }) {
           <img
             src={src}
             alt={`${name} — ${index === 0 ? t.trino.headline : t.extraProjects[index - 1][0]}`}
-            className="absolute inset-0 size-full object-contain"
+            className="absolute inset-0 size-full object-cover"
             onError={() => setFailed(true)}
           />
         ) : (
@@ -439,6 +439,7 @@ function ExtraPlate({ t, index }: { t: Copy; index: number }) {
           <a
             key={href}
             href={href}
+            target="_blank"
             rel="noopener noreferrer"
             aria-describedby={i === 0 ? `${projectIds[index]}-notice` : undefined}
             className={`${button} ${i === 0 ? "bg-primary text-on-primary hover:bg-accent" : "border border-primary text-primary hover:bg-canvas"}`}
@@ -618,6 +619,7 @@ function ExpeditionCarousel({
                     <a
                       key={href}
                       href={href}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className={`${button} ${index === 0 ? "bg-primary text-on-primary hover:bg-accent" : "border border-primary text-primary hover:bg-canvas"}`}
                     >
@@ -689,7 +691,7 @@ export default function App() {
       >
         {t.skip}
       </a>
-      <header className="border-b border-rule/55 bg-paper">
+      <header className="sticky top-0 z-30 border-b border-rule/55 bg-paper">
         <div className="mx-auto flex max-w-[1352px] flex-wrap items-center justify-between gap-x-4 px-5 sm:px-8 lg:px-12">
           <a
             href="#portada"

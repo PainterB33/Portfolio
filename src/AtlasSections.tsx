@@ -180,6 +180,7 @@ export function ContactFooter({ t }: { t: Copy }) {
             <li key={href}>
               <a
                 href={href}
+                target={href.startsWith("https:") ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center break-all font-ui text-base font-bold text-accent underline decoration-rule underline-offset-4 hover:decoration-current"
               >
