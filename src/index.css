@@ -1,0 +1,76 @@
+@import "./fonts.css";
+@import "tailwindcss";
+
+@theme inline {
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 2rem;
+  --text-5xl: 2.625rem;
+  --text-6xl: 3.25rem;
+  --font-display: "IM Fell English", Georgia, serif;
+  --font-body: Alegreya, Georgia, serif;
+  --font-ui: "Alegreya Sans", sans-serif;
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-rule: var(--rule);
+  --color-land: var(--land);
+  --color-on-primary: var(--on-primary);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #d6e2dc;
+  --paper: #e9f0ec;
+  --ink: #12211e;
+  --primary: #14483c;
+  --accent: #1e3a66;
+  --rule: #85681f;
+  --land: #d9bc6a;
+  --on-primary: #e9f0ec;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0e241f;
+  --paper: #16352d;
+  --ink: #e4ebe4;
+  --primary: #d3ac52;
+  --accent: #9fc0dc;
+  --rule: #5f8a7c;
+  --land: #2c5347;
+  --on-primary: #0e241f;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-body text-base text-ink;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
